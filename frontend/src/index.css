@@ -1,0 +1,71 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-mundir:       #4D4634;
+  --color-mundir-dark:  #1e1c12;
+  --color-mundir-light: #5c5440;
+  --color-gold:         #F39200;
+  --color-gold-hover:   #d97f00;
+  --color-steel:        #707276;
+  --color-sky:          #293757;
+  --color-wave:         #035C6B;
+  --color-text-primary: #F5F0E8;
+  --color-text-muted:   #A89F8C;
+  --color-surface:      #2a2718;
+  --color-border:       #3d3a2a;
+}
+
+html, body, #root { height: 100%; }
+body { margin: 0; background-color: var(--color-mundir-dark); color: var(--color-text-primary); }
+
+@layer components {
+  .card {
+    @apply bg-surface border border-bordr rounded-md p-4;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center font-semibold rounded-sm px-4 py-2 transition-colors;
+  }
+  .btn-primary {
+    @apply btn bg-gold text-mundir-dark hover:bg-gold-hover;
+  }
+  .btn-secondary {
+    @apply btn bg-mundir-light text-textp hover:bg-mundir border border-bordr;
+  }
+  .btn-danger {
+    @apply btn bg-[#E53935] text-white hover:bg-[#c62828];
+  }
+  .input {
+    @apply bg-surface border border-bordr rounded-sm px-3 py-2 text-textp
+           placeholder:text-textm focus:outline-none focus:border-gold w-full;
+  }
+  .label {
+    @apply text-sm text-textm mb-1 block;
+  }
+  .badge {
+    @apply inline-flex items-center text-xs font-semibold rounded-sm px-2 py-1;
+  }
+  .table-base {
+    @apply w-full text-sm border-separate border-spacing-0;
+  }
+  .table-base th {
+    @apply text-left px-3 py-2 bg-mundir text-textp uppercase text-xs tracking-wide
+           border-b border-bordr;
+  }
+  .table-base td {
+    @apply px-3 py-2 border-b border-bordr;
+  }
+  .table-base tr:hover td {
+    background-color: rgba(243, 146, 0, 0.06);
+  }
+}
+
+/* React Big Calendar overrides */
+.rbc-calendar { background-color: var(--color-surface); color: var(--color-text-primary); }
+.rbc-toolbar button { color: var(--color-text-primary); background: var(--color-mundir); border: 1px solid var(--color-border); }
+.rbc-toolbar button.rbc-active, .rbc-toolbar button:hover { background-color: var(--color-gold); color: var(--color-mundir-dark); }
+.rbc-month-view, .rbc-time-view, .rbc-header { border-color: var(--color-border) !important; }
+.rbc-today { background-color: rgba(243, 146, 0, 0.08); }
+.rbc-off-range-bg { background-color: rgba(0,0,0,0.2); }
+.rbc-event { border: none !important; padding: 2px 4px; font-size: 12px; }
